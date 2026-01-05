@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
+
 export default function ProfileCard({ name, role, bio }) {
+  const [likes, setLikes] = useState(0);
   return (
     <div
       style={{
@@ -13,6 +16,7 @@ export default function ProfileCard({ name, role, bio }) {
         {role}
       </p>
       <p>{bio}</p>
+      <button onClick={() => setLikes(likes + 1)}>♥️ Like: {likes}</button>
     </div>
   );
 }

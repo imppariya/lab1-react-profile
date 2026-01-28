@@ -40,13 +40,15 @@ function App() {
     fetchGitHub();
   }, []);
   const addSkill = () => {
-    if (newSkill.trim() !== "") {
-      setSkills([
-        ...skills,
-        { id: skills[skills.length - 1] + 1, name: newSkill },
-      ]);
-      setNewSkill("");
-    }
+    const trimmed = newSkill.trim();
+    if (!trimmed) return;
+
+    setSkills((prev) => {
+      const nextId = prev.length ? Math.max(...prev.map((s) => s.id)) + 1 : 1;
+      return [...prev, { id: nextId, name: trimmed }];
+    });
+
+    setNewSkill("");
   };
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -65,8 +67,7 @@ function App() {
           skill.name.toLowerCase().includes(searchTerm.toLowerCase())
         );
   const deleteSkill = (idToDelete) => {
-    const updatedSkills = skills.filter((skill) => skill.id !== idToDelete);
-    setSkills(updatedSkills);
+    setSkills((prev) => prev.filter((skill) => skill.id !== idToDelete));
   };
   return (
     <div
